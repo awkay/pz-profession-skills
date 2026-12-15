@@ -1,0 +1,8 @@
+name=Profession Skills
+id=ProfessionalStartingSkills
+description=Professions start with the skills of someone who did the job for a living. A Carpenter can build, a Mechanic can fix cars, a Tailor can sew. Works in single player and multiplayer (the server and every player need the mod).
+poster=poster.png
+icon=icon.png
+modversion=1.0
+versionMin=42.13
+category=balance

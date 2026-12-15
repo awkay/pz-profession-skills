@@ -25,7 +25,17 @@ for line in open(f"{root}/workshop.txt", encoding="utf-8").read().splitlines():
         desc.append(value)
     else:
         fields[key] = value
-esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')
+def esc(s):
+    # steamcmd's VDF reader does not honour \" escapes: a straight double quote ends the
+    # value and silently truncates it. Use typographic quotes instead.
+    out, opening = [], True
+    for ch in s:
+        if ch == '"':
+            out.append("“" if opening else "”")
+            opening = not opening
+        else:
+            out.append(ch)
+    return "".join(out)
 visibility = {"public": "0", "friendsOnly": "1", "private": "2", "unlisted": "3"}.get(fields.get("visibility", "public"), "0")
 with open(out, "w", encoding="utf-8") as f:
     f.write(f'''"workshopitem"

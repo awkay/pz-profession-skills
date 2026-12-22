@@ -46,5 +46,5 @@ description=Works in multiplayer. The server and every player need the mod; play
 description=
 description=[h2]Compatibility[/h2]
 description=Build 42 (42.13 or later). It changes the vanilla professions only, so professions added by other mods keep their own skills. Mods that redefine the vanilla professions may override these values depending on load order.
-tags=Build 42;Balance;Multiplayer
+tags=Build 42;Skills;Balance;Multiplayer
 visibility=public

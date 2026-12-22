@@ -24,6 +24,7 @@ edit the `Levels` table at the top of that file.
 workshop.txt                      Workshop title, description, item id
 preview.png                       Workshop preview image
 publish.sh                        Upload with steamcmd
+set-tags.py                       Set the Workshop tags
 Contents/mods/ProfessionalStartingSkills/
   common/                         Required by Build 42 (empty)
   42/mod.info, poster.png, icon.png
@@ -34,6 +35,13 @@ Contents/mods/ProfessionalStartingSkills/
 
 ```bash
 STEAM_USER=<steam login> ./publish.sh "What changed"
+```
+
+steamcmd cannot set tags, so `publish.sh` ignores the `tags=` line in workshop.txt. This sets them,
+and nothing else, through the running Steam client (it replaces all existing tags):
+
+```bash
+./set-tags.py 3856906193 "Build 42" Skills Balance Multiplayer
 ```
 
 For local testing, link this folder into `~/Zomboid/Workshop/` and enable the mod in game.
